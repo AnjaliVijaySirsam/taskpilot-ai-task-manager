@@ -1,0 +1,32 @@
+{
+  "name": "taskpilot",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Full-stack TypeScript demo: React client, REST API with JWT auth + RBAC, and an LLM agent service that uses the API as tools.",
+  "type": "module",
+  "workspaces": [
+    "services/*",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,agent,web -c blue,magenta,green \"npm run dev -w @taskpilot/api\" \"npm run dev -w @taskpilot/agent\" \"npm run dev -w @taskpilot/client\"",
+    "build": "npm run build -w @taskpilot/client",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "concurrently": "^10.1.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
